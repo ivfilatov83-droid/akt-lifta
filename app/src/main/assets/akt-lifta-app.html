@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<title>Акт освидетельствования лифта</title>
+<style>
+:root{
+  --blue:#0f4c81; --blue-dark:#0b3a63; --bg:#eef1f5; --card:#fff;
+  --line:#d3dae3; --text:#16202b; --muted:#6b7787;
+  --yellow:#fff3a3; --green:#c9f0c9; --red:#ffd0d0;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--text); font-size:16px; line-height:1.4;
+  padding-bottom:96px;
+}
+header.topbar{
+  position:sticky; top:0; z-index:20; background:var(--blue); color:#fff;
+  padding:10px 14px calc(10px + env(safe-area-inset-top));
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+header.topbar h1{font-size:16px; margin:0; font-weight:600; letter-spacing:.2px}
+header.topbar .sub{font-size:12px; opacity:.85; margin-top:2px}
+main{padding:12px; max-width:820px; margin:0 auto}
+.card{background:var(--card); border-radius:14px; padding:14px; margin:0 0 12px; box-shadow:0 1px 3px rgba(16,32,48,.08)}
+.card h2{font-size:15px; margin:0 0 10px; color:var(--blue-dark); display:flex; align-items:center; gap:8px}
+.badge{font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; color:#3a3a1a}
+.b-y{background:var(--yellow)} .b-g{background:var(--green)} .b-r{background:var(--red)}
+label{display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px; font-weight:600}
+input,select,textarea{
+  width:100%; font:inherit; font-size:16px; color:var(--text); background:#fbfcfd;
+  border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; outline:none;
+}
+input:focus,select,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical; min-height:76px}
+.row{display:flex; gap:10px}
+.row>div{flex:1; min-width:0}
+.hint{font-size:12px; color:var(--muted); margin-top:6px}
+button{font:inherit; cursor:pointer; border-radius:12px; border:none; padding:13px 16px; font-weight:600}
+.btn-primary{background:var(--blue); color:#fff}
+.btn-ghost{background:#eaf0f7; color:var(--blue-dark)}
+.btn-danger{background:#fdecec; color:#a52222}
+.actions{display:flex; gap:10px; flex-wrap:wrap}
+.actions>button{flex:1; min-width:130px}
+.defect{border:1.5px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; background:#fbfcfd}
+.defect .hd{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px}
+.defect .num{font-weight:700; color:var(--blue-dark)}
+.tabs{display:flex; gap:6px; margin-bottom:10px}
+.tab{flex:1; text-align:center; padding:10px 6px; border-radius:10px; background:#e7ecf3; color:var(--blue-dark); font-size:14px; font-weight:600}
+.tab.on{background:var(--blue); color:#fff}
+.seg{display:flex; gap:6px; margin-top:4px}
+.seg label{flex:1; margin:0; cursor:pointer}
+.seg input{position:absolute; opacity:0; width:0; height:0}
+.seg span{display:block; text-align:center; padding:11px 6px; border-radius:10px; background:#e7ecf3; color:var(--blue-dark); font-weight:700; font-size:14px; border:1.5px solid transparent}
+.seg input:checked+span{background:var(--blue); color:#fff}
+.deadline{font-variant-numeric:tabular-nums}
+footer.bottom{
+  position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff;
+  box-shadow:0 -2px 10px rgba(0,0,0,.10);
+}
+footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowrap}
+.packitem{border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#fbfcfd}
+.packitem .num{font-weight:700; color:var(--blue-dark)}
+.muted{color:var(--muted); font-size:13px}
+.norm-auto{padding:10px 12px; border:1px solid #ccd6e0; border-radius:10px; background:#f2f6fa; color:var(--text); font-size:15px}
+.hidden{display:none!important}
+
+/* ---- Печать / предпросмотр акта ---- */
+#printArea{background:#fff; padding:16px; border-radius:14px; font:11pt/1.35 "Times New Roman",Times,serif; color:#000}
+#printArea h3{font-size:13pt; text-align:center; margin:0 0 2px}
+#printArea h4{font-size:12pt; text-align:center; font-weight:400; margin:0}
+#printArea p{margin:0; text-align:justify; text-indent:1.25cm}
+#printArea p.center,#printArea p.small,#printArea p.right,#printArea .noindent{text-indent:0}
+#printArea .letterhead{font-size:8.5pt; line-height:1.25; text-align:center; border-bottom:1px solid #000; padding-bottom:6px; margin:0 0 10px}
+#printArea .letterhead div{margin:0}
+#printArea table{width:100%; border-collapse:collapse; margin:8px 0; font-size:9.5pt}
+#printArea th,#printArea td{border:1px solid #000; padding:4px 5px; vertical-align:top}
+#printArea th{background:#f2f2f2; font-weight:600; text-align:center}
+#printArea .fill{border-bottom:1px solid #000; padding:0 4px; display:inline-block; min-width:60px}
+#printArea .attest{text-align:left}
+#printArea .ul{border-bottom:1px solid #000; text-decoration:none; padding:0 2px 1px; display:inline; min-width:0; background:none}
+#printArea .center{text-align:center}
+#printArea .right{text-align:right;text-indent:0}
+#printArea .lh-name{font-weight:700;font-size:10pt}
+#printArea .small{font-size:8.5pt}
+#printArea p.blank{margin:0; text-indent:0; line-height:1.15; text-align:left}
+#printArea p.elim{margin:0; text-indent:0; text-align:left; font-size:9.5pt}
+#printArea .sign{display:flex; justify-content:space-between; gap:20px; margin-top:14px}
+#printArea .sign div{flex:1; border-bottom:1px solid #000; text-align:center; padding-bottom:2px; font-size:9pt}
+#printArea table.signtbl{width:100%; border-collapse:collapse; margin:18px 0 0; border:0}
+#printArea table.signtbl td{border:0; padding:0; font-size:11pt; vertical-align:bottom; height:18pt; line-height:18pt; background:none}
+#printArea table.signtbl td.sl{width:1%; white-space:nowrap; padding-right:10px; text-align:left}
+#printArea table.signtbl td.sf{border-bottom:1px solid #000; width:auto}
+#printArea table.signtbl td.sn{border-bottom:1px solid #000; width:1%; white-space:nowrap; padding:0 8px; text-align:center}
+#printArea table.signtbl td.cap{height:auto; line-height:1; vertical-align:top; padding:0; text-align:center; font-size:11pt; white-space:nowrap}
+#printArea table.signtbl td.cap sup{font-size:100%; line-height:1; vertical-align:super}
+#printArea table.signtbl tr.caprow td{height:auto; min-height:0; line-height:17pt; padding:0; vertical-align:top}
+#printArea table.signtbl td.sl2{width:1%; height:auto; line-height:1; border:0}
+#printArea table.signtbl td.gap{font-size:7.5pt; line-height:1; height:0}
+@media print{
+  body{background:#fff; padding:0}
+  header.topbar, footer.bottom, main>section.editor, .noprint{display:none!important}
+  main{padding:0; max-width:none}
+  .card{box-shadow:none; border-radius:0; padding:0; margin:0}
+  #printArea{padding:0; border-radius:0; font-size:11pt}
+  @page{size:A4; margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>Акт технического освидетельствования лифта</h1>
+  <div class="sub" id="topSub">—</div>
+</header>
+<main>
+  <div class="tabs noprint">
+    <div class="tab on" data-tab="data">Данные</div>
+    <div class="tab" data-tab="view">Акт</div>
+  </div>
+
+  <section class="editor" id="tab-data">
+    <div class="card">
+      <h2>Шапка акта <span class="badge b-y">жёлтое — меняется</span></h2>
+      <div class="row">
+        <div>
+          <label>Стандарт (ГОСТ)</label>
+          <select id="gost">
+            <option value="ГОСТ 34583-2019">ГОСТ 34583-2019</option>
+            <option value="ГОСТ 53783-2010">ГОСТ 53783-2010</option>
+          </select>
+        </div>
+        <div>
+          <label>Дата акта</label>
+          <input id="actDate" type="date">
+        </div>
+      </div>
+
+      <label>Заводской номер лифта</label>
+      <input id="regNo" placeholder="000050" inputmode="numeric" autocomplete="off">
+
+      <label>№ акта</label>
+      <input id="actNo" readonly style="background:#eef1f4;color:#333">
+      <div class="hint">№ акта собирается автоматически: две цифры месяца даты акта — «-П-» — заводской номер лифта. Сроки в таблице 2: дата акта + 1 месяц.</div>
+      <div class="hint">Специалист — Филатов И.В., подставляется в акт автоматически.</div>
+
+      <label>Специализированная организация, предъявившая лифт</label>
+      <input id="contractor" placeholder='ООО НПО "Эквивалент"'>
+
+      <label>Владелец лифта</label>
+      <input id="owner" placeholder="ТСН «ДИАРС»">
+
+      <div class="row">
+        <div>
+          <label>Город</label>
+          <input id="city" placeholder="Нальчик">
+        </div>
+        <div>
+          <label>Улица</label>
+          <input id="street" placeholder="Тлостанова">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Дом</label>
+          <input id="house" placeholder="2">
+        </div>
+        <div>
+          <label>Корп. (с.)</label>
+          <input id="block" placeholder="б">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Подъезд (п.)</label>
+          <input id="entrance" placeholder="1">
+        </div>
+        <div>
+          <label>Лифт</label>
+          <input id="liftMark" placeholder="1000кг">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Результаты испытаний</h2>
+      <label>Изоляция цепей, визуальный и измерительный контроль заземления</label>
+      <div class="seg" id="seg1">
+        <label><input type="radio" name="test1" value="положительные"><span>положительные</span></label>
+        <label><input type="radio" name="test1" value="отрицательные"><span>отрицательные</span></label>
+      </div>
+      <label>Сцепление тяговых элементов и тормозная система</label>
+      <div class="seg" id="seg2">
+        <label><input type="radio" name="test2" value="положительные"><span>положительные</span></label>
+        <label><input type="radio" name="test2" value="отрицательные"><span>отрицательные</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Замечания <span class="badge b-g">зелёное — замечание</span></h2>
+      <div class="hint" style="margin-top:0;margin-bottom:10px">
+        Для каждого замечания выберите таблицу: <b>1</b> — нарушения, при которых лифт приостанавливают;
+        <b>2</b> — дефекты со сроком устранения. Срок подставляется сам — <span class="badge b-r">дата акта + 1 месяц</span>.
+      </div>
+      <div id="defectList"></div>
+      <button class="btn-primary" style="width:100%" onclick="addDefect()">+ Добавить замечание</button>
+    </div>
+
+    <div class="card" id="packCard">
+      <h2>Пакет актов <span class="badge b-y" id="packCount">0</span></h2>
+      <div class="hint" style="margin-top:0">
+        Несколько актов подряд: заполнили акт — нажали <b>«В пакет»</b> внизу экрана.
+        Акт сохранится в пакет, а форма очистится для следующего.
+      </div>
+      <div id="packList" style="margin-top:10px"></div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn-primary" onclick="sendPackMail()">Отправить на 7041090@mail.ru</button>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn-ghost" onclick="exportPackWord()">Пакет в один Word</button>
+        <button class="btn-ghost" onclick="exportPackZip()">Архив ZIP</button>
+      </div>
+      <button class="btn-danger" style="width:100%;margin-top:8px" onclick="packClear()">Очистить пакет</button>
+      <div class="hint">Архив уходит с телефона через «Поделиться»: там выбираете почтовое приложение и отправляете на 7041090@mail.ru. Если окно «Поделиться» не открылось, приложение покажет, как отправить вручную — скачать архив и открыть письмо. Данные хранятся только в этом телефоне.</div>
+    </div>
+
+    <div class="card">
+      <h2>Служебное</h2>
+      <div class="actions">
+        <button class="btn-ghost" onclick="newAct()">Новый акт</button>
+        <button class="btn-danger" onclick="resetAll()">Сбросить всё</button>
+      </div>
+      <div class="hint">«Новый акт» оставляет шапку и адрес, очищает замечания и ставит сегодняшнюю дату. Данные хранятся только в этом телефоне.</div>
+    </div>
+  </section>
+
+  <section class="hidden" id="tab-view">
+    <div class="card"><div id="printArea"></div></div>
+  </section>
+</main>
+<footer class="bottom">
+  <button class="btn-ghost" onclick="exportWord()">Word</button>
+  <button class="btn-ghost" onclick="saveNow(true)">Сохранить</button>
+  <button class="btn-primary" onclick="packAddAndNew()">В пакет</button>
+</footer>
+<script>
+const LS_KEY = 'liftAct_v2';
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+function todayISO(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+
+const EXPERT = 'Филатов И.В.';
+
+const DEFAULT_STATE = {
+  actNo: '',
+  actDate: '2026-12-07',
+  gost: 'ГОСТ 34583-2019',
+  expert: EXPERT,
+  contractor: 'ООО НПО "Эквивалент»',
+  owner: 'ТСН «ДИАРС»',
+  regNo: '000050',
+  city: 'Нальчик',
+  street: 'Тлостанова',
+  house: '2',
+  block: 'б',
+  entrance: '1',
+  liftMark: '1000кг',
+  test1: 'положительные',
+  test2: 'положительные',
+  defects: [
+    {id:1, text:'Отсутствие основной информации о лифте (грузоподъемность, заводской номер, кол-во пассажиров) в кабине.', table:2, norm:'ГОСТ 34583-2019', auto:true, deadline:''},
+    {id:2, text:'Отсутствуют правила пользования лифтом на основной посадочной площадке.', table:2, norm:'ГОСТ 34583-2019', auto:true, deadline:''},
+    {id:3, text:'Отсутствует масло в смазывающих элементах', table:2, norm:'ГОСТ 34583-2019', auto:true, deadline:''},
+    {id:4, text:'В машинном помещении находятся предметы, не относящиеся к лифту', table:2, norm:'ГОСТ 34583-2019', auto:true, deadline:''},
+    {id:5, text:'Неравномерное натяжение тяговых канатов', table:2, norm:'Руководство по эксплуатации', auto:true, deadline:''},
+    {id:6, text:'Неисправен фотореверс', table:2, norm:'Руководство по эксплуатации', auto:true, deadline:''},
+    {id:7, text:'Не работает кнопка 2 этажа в кабине', table:2, norm:'ГОСТ 34583-2019', auto:true, deadline:''}
+  ]
+};
+
+let S = load();
+let nextId = Math.max(0, ...S.defects.map(d => d.id || 0)) + 1;
+
+function withNormMode(list){
+  return (list || []).map(d => Object.assign(
+    {normMode: (d && d.norm === 'Руководство по эксплуатации') ? 'rtm' : 'gost'}, d));
+}
+function freshState(){
+  const s = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  s.defects = withNormMode(s.defects);
+  return s;
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return freshState();
+    const s = JSON.parse(raw);
+    const st = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), s);
+    st.expert = EXPERT;
+    if(!st.gost) st.gost = DEFAULT_STATE.gost;
+    st.defects = withNormMode(st.defects);
+    return st;
+  }catch(e){ return freshState(); }
+}
+function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- даты ---------- */
+function parseISO(iso){
+  if(!iso) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if(!m) return null;
+  return new Date(+m[1], +m[2]-1, +m[3]);
+}
+function toISO(d){
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function addMonth(iso, n){
+  const d = parseISO(iso);
+  if(!d) return '';
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth()+n);
+  const lastDay = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  d.setDate(Math.min(day, lastDay));
+  return toISO(d);
+}
+function fmt(iso){
+  const d = parseISO(iso);
+  if(!d) return '';
+  const p = n => String(n).padStart(2,'0');
+  return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear();
+}
+function fmtLong(iso){
+  const d = parseISO(iso);
+  if(!d) return '';
+  return String(d.getDate()).padStart(2,'0')+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' г.';
+}
+function deadlineOf(def, st){
+  if(def.auto || !def.deadline) return addMonth((st || S).actDate, 1);
+  return def.deadline;
+}
+/* ---------- перечни дефектов из приложений (для третьей колонки таблицы 1) ---------- */
+const DEFECT_APPS = {
+  'ГОСТ 34583-2019': {
+    doc: 'Приложение А',
+    groups: [
+      {n:1, title:'Не соблюдаются требования к безопасной эксплуатации лифта в период назначенного срока службы (см. 5.4.2)', items:[
+        ['', 'лифт, отработавший назначенный срок службы, используется по назначению без проведения обследования']
+      ]},
+      {n:2, title:'Несоответствие оборудования лифта и установки оборудования лифта установленным требованиям (приложение Е, Е.1)', items:[
+        ['а', 'отсутствуют двери в дверных проемах шахты, помещений и пространств для машинного оборудования лифта'],
+        ['б', 'не соблюдаются установленные требования по обеспечению безопасности обслуживающего персонала, находящегося на крыше кабины и в приямке лифта, оборудованного лебедкой с канатоведущим шкивом или барабаном трения'],
+        ['в', 'износ тяговых и уравновешивающих элементов превышает установленные руководством (инструкцией) по эксплуатации нормы браковки'],
+        ['г', 'имеется возможность прикосновения (доступа) к движущимся частям и оборудованию лифта (за исключением аппаратов управления, расположенных в кабине), расположенного в шахте и пространствах для машинного оборудования лифта, пользователей и посторонних лиц']
+      ]},
+      {n:3, title:'Несоответствие функционирования лифта руководству (инструкции) по эксплуатации изготовителя (приложение Е, Е.2)', items:[
+        ['а', 'не происходит реверсирование автоматических дверей при нахождении в дверном проеме препятствия (при наличии)'],
+        ['б', 'отсутствует (не работает) двусторонняя переговорная связь между кабиной лифта и местом нахождения обслуживающего персонала (помещение, диспетчерский пункт)'],
+        ['в', 'отсутствует (не работает) двусторонняя связь между пассажиром в кабине лифта и обслуживающим персоналом, находящимся около панели управления лифта без машинного помещения'],
+        ['г', 'отсутствуют средства и (или) меры для эвакуации пассажиров, в том числе отсутствует возможность перемещения кабины при отключении основного источника электропитания лифта'],
+        ['д', 'не работает устройство, контролирующее перегрузку кабины и предотвращающее движение кабины при размещении в ней груза, массой превышающей номинальную грузоподъемность лифта на 10 % (при наличии)'],
+        ['е', 'не работает устройство, контролирующее загрузку кабины у пассажирского лифта с распашными дверями со смешанным управлением']
+      ]},
+      {n:4, title:'Несоответствие функционирования устройств безопасности лифта установленным требованиям (приложение Е, Е.4.1)', items:[
+        ['а', 'ограничитель скорости не срабатывает, если скорость движения кабины (противовеса, уравновешивающего груза) вниз превысит номинальную скорость более чем на значение, указанное на табличке ограничителя скорости'],
+        ['б', 'ловители не останавливают и не удерживают на направляющих движущуюся вниз кабину (противовес, уравновешивающий груз) при проверке функционирования ловителей по Е.4.1.2'],
+        ['в', 'отсутствует масло в гидравлическом буфере'],
+        ['г', 'имеется возможность открыть дверь шахты снаружи шахты без применения специального ключа, предусмотренного изготовителем'],
+        ['д', 'имеется возможность открыть дверь кабины изнутри кабины у лифта с автоматическими дверями кабины, в случае если горизонтальное расстояние между внутренней поверхностью шахты и порогом кабины, обрамлением дверного проема шахты и ближней створкой раздвижных дверей кабины превышает расстояние, установленное нормативными требованиями'],
+        ['е', 'электрические устройства безопасности, указанные в паспорте лифта, не функционируют в соответствии с установленными требованиями'],
+        ['ж', 'электрические устройства безопасности, указанные в паспорте лифта, при срабатывании не размыкают цепь безопасности и не предотвращают пуск электродвигателя главного привода или не вызывают его остановку'],
+        ['и', 'отсутствует устройство безопасности, указанное в паспорте лифта'],
+        ['к', 'функционирование разрывного клапана не соответствует требованиям руководства (инструкции) по эксплуатации изготовителя']
+      ]}
+    ]
+  },
+  'ГОСТ 53783-2010': {
+    doc: 'Приложение Ж',
+    groups: [
+      {n:1, title:'Не соблюдаются требования к безопасной эксплуатации лифта в период назначенного срока службы (пункт 5.5)', items:[
+        ['а', 'лифт, отработавший назначенный срок службы, используется по назначению без проведения обследования'],
+        ['б', 'отсутствует квалифицированный персонал, выполняющий работы по техническому обслуживанию, ремонту и осмотру лифта, контролю за работой лифта посредством устройства диспетчерского контроля (при его наличии)']
+      ]},
+      {n:2, title:'Несоответствие оборудования лифта и установки оборудования лифта установленным требованиям (приложение В, В.1)', items:[
+        ['а', 'отсутствуют двери в дверных проемах шахты, помещений с расположенным оборудованием лифта'],
+        ['б', 'не обеспечена безопасность обслуживающего персонала, находящегося на крыше кабины и в приямке лифта, в соответствии с установленными требованиями'],
+        ['в', 'износ тяговых элементов превышает установленные нормы браковки'],
+        ['г', 'имеется возможность прикосновения (доступа) к движущимся частям и оборудованию лифта (за исключением аппаратов управления, расположенных в кабине), расположенного в шахте и помещениях с оборудованием лифта, пользователей и посторонних лиц']
+      ]},
+      {n:3, title:'Несоответствие функционирования лифта руководству (инструкции) по эксплуатации изготовителя (приложение В, В.2)', items:[
+        ['а', 'не срабатывает устройство реверсирования автоматических дверей при нахождении в дверном проеме препятствия (при наличии)'],
+        ['б', 'отсутствует (не работает) двусторонняя переговорная связь между кабиной лифта и местом нахождения обслуживающего персонала (помещение, диспетчерский пункт)'],
+        ['в', 'отсутствует (не работает) двусторонняя связь между пассажиром в кабине лифта и обслуживающим персоналом, находящимся около устройства управления лифта без машинного помещения'],
+        ['г', 'система управления лифта с номинальной скоростью не менее 1,6 м/с не обеспечивает предварительное замедление перед крайними этажными площадками, дублирующее действие рабочего замедления кабины'],
+        ['д', 'отсутствуют средства и (или) меры для эвакуации пассажиров, в том числе отсутствует возможность перемещения кабины при отключении основного источника электропитания лифта'],
+        ['е', 'не работает устройство, контролирующее перегрузку кабины и предотвращающее движение кабины при размещении в ней груза, массой превышающей номинальную грузоподъемность лифта на 10 % (при наличии)'],
+        ['ж', 'не работает устройство, контролирующее загрузку кабины у пассажирского лифта с распашными дверями со смешенным управлением']
+      ]},
+      {n:4, title:'Несоответствие функционирования устройств безопасности лифта установленным требованиям (приложение В, В.4.1)', items:[
+        ['а', 'ограничитель скорости не срабатывает, если скорость движения кабины (противовеса, уравновешивающего устройства кабины) вниз превысит номинальную скорость более чем на значение, указанное на табличке ограничителя скорости'],
+        ['б', 'ловители не останавливают и не удерживают на направляющих движущуюся вниз кабину (противовеса, уравновешивающего устройства кабины) при проверке функционирования ловителей по В.4.1.2'],
+        ['в', 'отсутствует масло в гидравлическом буфере'],
+        ['г', 'имеется возможность открыть дверь шахты снаружи шахты без применения специального ключа, предусмотренного изготовителем'],
+        ['д', 'имеется возможность открыть дверь кабины изнутри кабины у лифта с автоматическими дверями кабины, в случае если горизонтальное расстояние между внутренней поверхностью шахты и порогом кабины, обрамлением дверного проема шахты и ближней створкой раздвижных дверей кабины превышает расстояние, установленное нормативными требованиями'],
+        ['е', 'электрические устройства безопасности, указанные в паспорте лифта, не функционируют в соответствии с установленными требованиями'],
+        ['ж', 'электрические устройства безопасности, указанные в паспорте лифта, при срабатывании не размыкают цепь безопасности и не предотвращают пуск электродвигателя главного привода или не вызывают его остановку']
+      ]},
+      {n:5, title:'Невыполнение требований к изоляции электрических цепей и электрооборудованию лифта, к заземлению (занулению) электрооборудования лифта (приложение В, В.3.1.4)', items:[
+        ['а', 'имеется доступ пользователей и посторонних лиц к частям лифта, находящимся под напряжением более 42 В переменного тока или более 60 В постоянного тока']
+      ]},
+      {n:6, title:'Отрицательные результаты испытания сцепления тяговых элементов с канатоведущим шкивом (барабаном трения) (приложение В, В.3.1.1)', items:[
+        ['а', 'при проведении испытания лифта по В.3.1.1 не происходит полная остановка кабины в зоне точной остановки верхнего этажа'],
+        ['б', 'при испытании по В.3.1.1 происходит подъем (подтягивание) кабины']
+      ]},
+      {n:7, title:'Отрицательные результаты испытания тормозной системы на лифте с электрическим приводом (приложение В, В.3.1.2)', items:[
+        ['а', 'тормоз не останавливает привод при проведении испытания лифта по В.3.1.2']
+      ]},
+      {n:8, title:'Отрицательные результаты испытания герметичности гидроцилиндра и трубопровода на лифте с гидравлическим приводом (приложение В, В.3.1.3)', items:[
+        ['а', 'имеется течь масла из гидроцилиндра и трубопровода гидропривода лифта при проведении испытания лифта по В.3.1.3'],
+        ['б', 'разрывной клапан срабатывает позже момента увеличения скорости движения кабины вниз на величину, на 0,3 м/с превышающую номинальную скорость при проведении испытания лифта по В.4.2.5']
+      ]}
+    ]
+  }
+};
+
+function defectApp(gost){ return DEFECT_APPS[gost] || DEFECT_APPS['ГОСТ 34583-2019']; }
+/* ключ выбранного пункта: "номер|подпункт" */
+function clauseSelOf(def, st){
+  if(def.clauseGost !== gostNow(st)) return '';
+  const key = def.clause || '';
+  if(!key) return '';
+  const n = +String(key).split('|')[0];
+  const letter = String(key).split('|')[1] || '';
+  const app = defectApp(gostNow(st));
+  let ok = false;
+  app.groups.forEach(g => { if(g.n === n && g.items.some(it => (it[0] || '') === letter)) ok = true; });
+  return ok ? key : '';
+}
+function clauseTextOf(def, st){
+  if(def.table !== 1) return '';
+  const key = clauseSelOf(def, st);
+  if(!key) return '';
+  const parts = String(key).split('|');
+  const n = +parts[0], letter = parts[1] || '';
+  return defectApp(gostNow(st)).doc + ', п. ' + n + (letter ? ', ' + letter + ')' : '');
+}
+function clauseOptionsHtml(def){
+  const app = defectApp(gostNow());
+  const sel = clauseSelOf(def);
+  let html = '<option value="">— не выбрано —</option>';
+  app.groups.forEach(g => {
+    html += '<optgroup label="' + esc(g.n + '. ' + g.title) + '">';
+    g.items.forEach(it => {
+      const key = g.n + '|' + (it[0] || '');
+      const lab = (it[0] ? it[0] + ') ' : '') + it[1];
+      html += '<option value="' + esc(key) + '"' + (key === sel ? ' selected' : '') + '>' + esc(lab) + '</option>';
+    });
+    html += '</optgroup>';
+  });
+  return html;
+}
+
+function gostNow(st){ return (st || S).gost || DEFAULT_STATE.gost; }
+function normModeOf(def){ return def.normMode === 'rtm' ? 'rtm' : 'gost'; }
+function normTextOf(def, st){ return normModeOf(def) === 'rtm' ? 'Руководство по эксплуатации' : gostNow(st); }
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---------- шапка ---------- */
+const FIELD_IDS = ['actDate','gost','contractor','owner','regNo','city','street','house','block','entrance','liftMark','test1','test2'];
+
+function bindHeader(){
+  FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'radio'){
+      el.checked = (S[id] === el.value);
+      el.addEventListener('change', () => { if(el.checked){ S[id] = el.value; persist(); refreshPreview(); } });
+    } else {
+      el.value = S[id] || '';
+      const ev = (el.type === 'date' || el.tagName === 'SELECT') ? 'change' : 'input';
+      el.addEventListener(ev, () => {
+        S[id] = el.value;
+        persist();
+        if(id === 'actDate' || id === 'regNo' || id === 'gost') syncActNo();
+        if(id === 'gost'){ document.querySelectorAll('.norm-auto').forEach(el => { el.textContent = gostNow(); }); renderDefects(); }
+        if(id === 'actDate') refreshDeadlines();
+        refreshPreview();
+        updateSub();
+      });
+    }
+  });
+}
+
+/* ---------- замечания ---------- */
+function renderDefects(){
+  const box = document.getElementById('defectList');
+  if(!S.defects.length){
+    box.innerHTML = '<div class="muted" style="padding:6px 0 12px">Замечаний нет.</div>';
+    return;
+  }
+  box.innerHTML = S.defects.map((d, i) => `
+    <div class="defect" data-id="${d.id}">
+      <div class="hd">
+        <span class="num">Замечание ${i+1}</span>
+        <button class="btn-danger" style="padding:7px 12px;font-size:13px" onclick="removeDefect(${d.id})">Удалить</button>
+      </div>
+      <label>Текст замечания</label>
+      <textarea data-f="text" rows="2" placeholder="Что выявлено">${esc(d.text)}</textarea>
+      <label>В какую таблицу</label>
+      <div class="seg" data-seg="table">
+        <label><input type="radio" name="t${d.id}" value="1" ${d.table==1?'checked':''}><span>Таблица 1</span></label>
+        <label><input type="radio" name="t${d.id}" value="2" ${d.table==2?'checked':''}><span>Таблица 2</span></label>
+      </div>
+      ${d.table==2
+        ? `<label>Нормативный документ</label>
+      <div class="seg" data-seg="normmode">
+        <label><input type="radio" name="nm${d.id}" value="gost" ${normModeOf(d)==='gost'?'checked':''}><span class="norm-auto">${esc(gostNow())}</span></label>
+        <label><input type="radio" name="nm${d.id}" value="rtm" ${normModeOf(d)==='rtm'?'checked':''}><span>Руководство по эксплуатации</span></label>
+      </div>
+      <div class="muted" style="font-size:12px;margin:2px 0 10px">выбранный ГОСТ берётся из шапки акта</div>`
+        : `<label>Пункт и подпункт (${esc(defectApp(gostNow()).doc)})</label>
+      <select data-f="clause">${clauseOptionsHtml(d)}</select>
+      <div class="muted" style="font-size:12px;margin:2px 0 10px">список берётся из ${esc(defectApp(gostNow()).doc)} выбранного ГОСТ; ссылка печатается в третьей колонке таблицы 1</div>`}
+      <div class="dl" style="${d.table==2?'':'display:none'}">
+        <label>Рекомендуемый срок устранения</label>
+        <div class="deadline" style="font-weight:700;color:#a52222">${fmt(deadlineOf(d)) || '—'}</div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;color:var(--text)">
+          <input type="checkbox" data-f="auto" ${d.auto?'checked':''} style="width:20px;height:20px;flex:0 0 auto">
+          <span>срок = дата акта + 1 месяц</span>
+        </label>
+        <input type="date" data-f="deadline" value="${d.deadline||''}" style="${d.auto?'display:none':''}" onfocus="this.style.display=''">
+      </div>
+    </div>`).join('');
+
+  box.querySelectorAll('.defect').forEach(card => {
+    const id = +card.dataset.id;
+    const def = S.defects.find(x => x.id === id);
+    card.querySelectorAll('[data-f]').forEach(el => {
+      const f = el.dataset.f;
+      if(f === 'table') return;
+      if(f === 'clause'){
+        el.addEventListener('change', () => {
+          def.clause = el.value;
+          def.clauseGost = gostNow();
+          persist(); refreshPreview();
+        });
+        return;
+      }
+      if(f === 'auto'){
+        el.addEventListener('change', () => {
+          def.auto = el.checked;
+          if(def.auto) el.parentElement.parentElement.querySelector('[data-f="deadline"]').style.display='none';
+          else el.parentElement.parentElement.querySelector('[data-f="deadline"]').style.display='';
+          persist(); refreshDeadlines(); refreshPreview();
+        });
+        return;
+      }
+      const ev = (el.type === 'date') ? 'change' : 'input';
+      el.addEventListener(ev, () => {
+        def[f] = el.value;
+        if(f === 'text' || f === 'norm'){} 
+        persist();
+        if(f === 'deadline') refreshDeadlines();
+        refreshPreview();
+      });
+    });
+    card.querySelectorAll('[data-seg="table"] input').forEach(r => {
+      r.addEventListener('change', () => {
+        if(!r.checked) return;
+        def.table = +r.value;
+        persist(); renderDefects(); refreshPreview();
+      });
+    });
+    card.querySelectorAll('[data-seg="normmode"] input').forEach(r => {
+      r.addEventListener('change', () => {
+        if(!r.checked) return;
+        def.normMode = r.value;
+        persist(); refreshPreview();
+      });
+    });
+  });
+}
+
+function addDefect(){
+  S.defects.push({id: nextId++, text:'', table:2, norm:'ГОСТ 34583-2019', normMode:'gost', auto:true, deadline:''});
+  persist();
+  renderDefects();
+  refreshPreview();
+  const cards = document.querySelectorAll('.defect');
+  if(cards.length){
+    const last = cards[cards.length-1];
+    last.scrollIntoView({behavior:'smooth', block:'center'});
+    const ta = last.querySelector('textarea');
+    if(ta) ta.focus();
+  }
+}
+function removeDefect(id){
+  S.defects = S.defects.filter(d => d.id !== id);
+  persist(); renderDefects(); refreshPreview();
+}
+function refreshDeadlines(){
+  document.querySelectorAll('.defect').forEach(card => {
+    const def = S.defects.find(x => x.id === +card.dataset.id);
+    const box = card.querySelector('.deadline');
+    if(def && box) box.textContent = fmt(deadlineOf(def)) || '—';
+  });
+  refreshPreview();
+}
+
+function newAct(){
+  S.defects = [];
+  S.pid = '';
+  S.actDate = todayISO();
+  document.getElementById('actDate').value = S.actDate;
+  persist(); renderDefects(); refreshPreview(); updateSub();
+  switchTab('data');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function resetAll(){
+  if(!confirm('Сбросить все данные акта к исходным?')) return;
+  S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  S.pid = '';
+  persist();
+  bindHeaderValuesOnly(); renderDefects(); refreshPreview(); updateSub();
+}
+
+function saveNow(toast){
+  persist();
+  if(toast) flash('Сохранено в этом телефоне');
+}
+function flash(msg){
+  let el = document.getElementById('toast');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.style.cssText = 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#16202b;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.opacity = '0'; el.style.transition='opacity .4s'; }, 1600);
+}
+
+/* ---------- вкладки ---------- */
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name));
+  document.getElementById('tab-data').classList.toggle('hidden', name !== 'data');
+  document.getElementById('tab-view').classList.toggle('hidden', name !== 'view');
+  if(name === 'view') refreshPreview();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.tab');
+  if(t) switchTab(t.dataset.tab);
+});
+
+/* ---------- текст акта ---------- */
+/* номер акта: ММ-П-заводской номер (ММ — месяц даты акта) */
+function actNoForMonth(month, factoryNo){
+  const mm = String(month).padStart(2,'0');
+  const no = String(factoryNo == null ? '' : factoryNo).trim();
+  return mm + '-П-' + no;
+}
+function syncActNo(){
+  const d = parseISO(S.actDate) || new Date();
+  const no = actNoForMonth(d.getMonth() + 1, S.regNo);
+  if(S.actNo !== no){
+    S.actNo = no;
+    persist();
+  }
+  const el = document.getElementById('actNo');
+  if(el) el.value = no;
+}
+
+function buildActHTML(forWord, st0){
+  const st = st0 || S;
+  const U = v => forWord ? `<u>${esc(v) || '&nbsp;'}</u>` : `<span class="ul">${esc(v)}</span>`;
+  const t1 = st.defects.filter(d => d.table === 1);
+  const t2 = st.defects.filter(d => d.table === 2);
+  const blank = '____________';
+
+  let rows1 = t1.map((d, i) => `<tr>
+      <td class="center">${i+1}</td>
+      <td>${esc(d.text)}</td>
+      <td>${esc(clauseTextOf(d, st)) || '&nbsp;'}</td>
+    </tr>`).join('');
+  if(!rows1) rows1 = `<tr><td class="center">—</td><td>Не выявлено</td><td>&nbsp;</td></tr>`;
+
+  let rows2 = t2.map((d, i) => `<tr>
+      <td class="center">${i+1}.</td>
+      <td>${esc(d.text)}</td>
+      <td>${esc(normTextOf(d, st))}</td>
+      <td class="center" style="white-space:nowrap">${fmt(deadlineOf(d, st))}</td>
+    </tr>`).join('');
+  if(!rows2) rows2 = `<tr><td class="center">—</td><td>Не выявлено</td><td>—</td><td>&nbsp;</td></tr>`;
+
+  const rec1 = t1.length
+    ? `<p>Приостановить использование лифта по назначению до устранения нарушений, указанных в таблице 1 настоящего акта.</p>`
+    : `<p>Оснований для приостановки использования лифта по назначению не выявлено.</p>`;
+  const rec2 = t2.length
+    ? `<p>Устранить дефекты и несоответствия, указанные в таблице 2, в рекомендованные сроки.</p>`
+    : `<p>Дефекты, подлежащие устранению в рекомендованные сроки, не выявлены.</p>`;
+
+  return `
+  <div class="letterhead">
+    <div class="lh-name">ИСПЫТАТЕЛЬНЫЙ ЦЕНТР ООО ИЦ "ИНЖТЕХЛИФТ"</div>
+    <div>Адрес (место осуществления лабораторной деятельности): 443030, г. Самара, ул. Никитинская, д.108, нежилое помещение н-1</div>
+    <div>тел. 8(800) 101-55-09, e-mail: ingtehlift@mail.ru, ИНН 6317053387/КПП 631701001, ОГРН 1046300682713</div>
+    <div>Аттестат аккредитации № RA.RU.27ЛФ83 от 23.12.2015 г.</div>
+  </div>
+  <h3>Акт № ${esc(st.actNo)}</h3>
+  <h4>периодического технического освидетельствования лифта</h4>
+  <p class="right">${esc(fmtLong(st.actDate))}</p>
+  <p class="blank">&nbsp;</p>
+  <p class="attest">Мною, специалистом ${U(st.expert)},<br>
+  в присутствии представителя специализированной организации, предъявившей лифт<br>
+  ${U(st.contractor)}<br>
+  и представителя владельца лифта ${U(st.owner)},<br>
+  проведено периодическое техническое освидетельствование лифта по ${esc(gostNow(st))}.</p>
+  <p>Идентификационный номер лифта (рег., зав.) <span class="fill">${esc(st.regNo)}</span>.</p>
+  <p>Адрес установки: г. <span class="fill">${esc(st.city)}</span>, ул. <span class="fill">${esc(st.street)}</span>, д. <span class="fill">${esc(st.house)}</span>, к.(с.) <span class="fill">${esc(st.block)}</span>, п. <span class="fill">${esc(st.entrance)}</span>, лифт <span class="fill">${esc(st.liftMark)}</span>.</p>
+  <p class="blank">&nbsp;</p>
+  <p><b>Результаты периодического технического освидетельствования лифта.</b></p>
+  <p class="blank">&nbsp;</p>
+  <p><span>1.</span> Выявленные при техническом контроле, испытаниях, проверке функционирования лифта и устройств безопасности лифта дефекты приведены в таблицах 1 и 2 настоящего акта.</p>
+  <p><span>2.</span> Результаты испытания (измерений) изоляции электрических цепей и электрооборудования, визуального контроля и измерительного контроля заземления (зануления) оборудования лифта — <b>${esc(st.test1)}</b>.</p>
+  <p><span>3.</span> Результаты испытания сцепления тяговых элементов с канатоведущим шкивом (барабаном трения) и испытания тормозной системы на лифте с электрическим приводом — <b>${esc(st.test2)}</b>.</p>
+
+  <p class="blank">&nbsp;</p>
+  <p><b>Таблица 1</b></p>
+  <table>
+    <tr>
+      <th style="width:9%">Номер результата проверки</th>
+      <th>Отрицательные результаты проверки функционирования устройств безопасности лифта по Е.4.1 и отрицательные результаты испытаний лифта по Е.3.1, дефекты, создающие недопустимый уровень риска при эксплуатации лифта, в соответствии с приложением А</th>
+      <th style="width:26%">Обозначение нормативного документа с указанием приложения/ пункта/подпункта</th>
+    </tr>
+    ${rows1}
+  </table>
+  <p class="elim">Отметка об устранении дефектов, неисправностей, несоответствий*: дата проверки «___» ____________ 20__ г.,</p>
+  <p class="elim" style="margin:0;line-height:1.2">&nbsp;</p>
+  <p class="elim">подпись _________________________ / _________________________ (ФИО)</p>
+  <p class="small">* Заполняет специалист (эксперт) испытательной лаборатории (центра), проводивший проверку устранения дефектов.</p>
+
+  <p class="blank">&nbsp;</p>
+  <p><b>Таблица 2</b></p>
+  <table>
+    <tr>
+      <th style="width:7%">№ п/п</th>
+      <th>Выявленные дефекты, неисправности, несоответствия более низкого уровня риска</th>
+      <th style="width:20%">Обозначение нормативного документа с указанием приложения/пункта/подпункта</th>
+      <th style="width:16%">Рекомендуемый срок устранения*</th>
+    </tr>
+    ${rows2}
+  </table>
+  <p class="small">* Заполняется в формате — до «____» ____________ 20__ г.</p>
+
+  <p class="blank">&nbsp;</p>
+  <p><b>Рекомендации</b></p>
+  <p class="blank">&nbsp;</p>
+  ${rec1}
+  ${rec2}
+
+  <table style="width:100%;border-collapse:collapse;border:0;margin:18px 0 0;">
+    <tr>
+      <td style="border:0;padding:0 10pt 0 0;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:left;">Специалист</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0;font-size:11pt;line-height:18pt;height:18pt;vertical-align:bottom;text-align:center;">&nbsp;</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0 8pt;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:center;">${esc(st.expert)}</td>
+    </tr>
+    <tr class="caprow">
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;">&nbsp;</td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;text-align:center;white-space:nowrap;"><sup style="font-size:11pt;line-height:1;margin:0;padding:0;vertical-align:super;">подпись,&nbsp;штамп</sup></td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;">&nbsp;</td>
+    </tr>
+  </table>
+  <p class="blank">&nbsp;</p>
+  <p>С результатами периодического технического освидетельствования ознакомлены:</p>
+  <p class="blank">&nbsp;</p>
+
+  <table style="width:100%;border-collapse:collapse;border:0;margin:0;">
+    <tr>
+      <td style="border:0;padding:0 10pt 0 0;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:left;">Представитель владельца лифта</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0;font-size:11pt;line-height:18pt;height:18pt;vertical-align:bottom;text-align:center;">&nbsp;</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0 8pt;width:26%;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:center;">&nbsp;</td>
+    </tr>
+    <tr class="caprow">
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;">&nbsp;</td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;text-align:center;white-space:nowrap;"><sup style="font-size:11pt;line-height:1;margin:0;padding:0;vertical-align:super;">подпись</sup></td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;text-align:center;white-space:nowrap;"><sup style="font-size:11pt;line-height:1;margin:0;padding:0;vertical-align:super;">ФИО</sup></td>
+    </tr>
+  </table>
+  <p class="blank">&nbsp;</p>
+  <table style="width:100%;border-collapse:collapse;border:0;margin:0;">
+    <tr>
+      <td style="border:0;padding:0 10pt 0 0;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:left;">Представитель специализированной организации</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0;font-size:11pt;line-height:18pt;height:18pt;vertical-align:bottom;text-align:center;">&nbsp;</td>
+      <td style="border:0;border-bottom:1px solid #000;padding:0 8pt;width:26%;font-size:11pt;line-height:18pt;height:18pt;white-space:nowrap;vertical-align:bottom;text-align:center;">&nbsp;</td>
+    </tr>
+    <tr class="caprow">
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;">&nbsp;</td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;text-align:center;white-space:nowrap;"><sup style="font-size:11pt;line-height:1;margin:0;padding:0;vertical-align:super;">подпись</sup></td>
+      <td style="border:0;padding:0;margin:0;font-size:11pt;line-height:17pt;height:auto;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;mso-para-margin-left:0pt;mso-para-margin-right:0pt;vertical-align:top;text-align:center;white-space:nowrap;"><sup style="font-size:11pt;line-height:1;margin:0;padding:0;vertical-align:super;">ФИО</sup></td>
+    </tr>
+  </table>
+
+  `;
+}
+
+function refreshPreview(){
+  syncActNo();
+  const el = document.getElementById('printArea');
+  if(el) el.innerHTML = buildActHTML();
+  updateSub();
+  renderPack();
+}
+function updateSub(){
+  const n1 = S.defects.filter(d => d.table === 1).length;
+  const n2 = S.defects.filter(d => d.table === 2).length;
+  const sub = document.getElementById('topSub');
+  if(sub) sub.textContent = `№ ${S.actNo || '—'} · ${fmt(S.actDate) || 'дата не задана'} · табл. 1: ${n1}, табл. 2: ${n2} · в пакете: ${PACK.length}`;
+}
+
+/* ---------- оболочка Word-документа ---------- */
+const DOC_STYLES = `    @page{size:A4;margin:12mm}
+    body{font-family:"Times New Roman",Times,serif;font-size:11pt}
+    h3{font-size:13pt;text-align:center;margin:0 0 2px}
+    h4{font-size:12pt;text-align:center;font-weight:400;margin:0}
+    p{margin:0;text-align:justify;text-indent:1.25cm}
+    p.center,p.small,p.right,.noindent{text-indent:0}
+    .letterhead{font-size:8.5pt;line-height:1.25;text-align:center;border-bottom:1px solid #000;padding-bottom:6px;margin:0 0 10px}
+    .letterhead div{margin:0}
+    table{width:100%;border-collapse:collapse;font-size:9.5pt}
+    th,td{border:1px solid #000;padding:4px 5px;vertical-align:top}
+    th{background:#f2f2f2;text-align:center}
+    p.attest{text-align:left}
+    .center{text-align:center}
+    .right{text-align:right;text-indent:0}
+    .fill{border-bottom:1px solid #000;padding:0 4px}
+    u{text-decoration:underline}
+    .lh-name{font-weight:700;font-size:10pt}
+    .small{font-size:8.5pt}
+    p.blank{margin:0;text-indent:0;line-height:1.15;text-align:left}
+    p.elim{margin:0;text-indent:0;text-align:left;font-size:9.5pt}
+    table.signtbl{width:100%;border-collapse:collapse;margin:18px 0 0;border:0}
+    table.signtbl td{border:0;padding:0;vertical-align:bottom;font-size:11pt;height:18pt;line-height:18pt;background:none}
+    table.signtbl td.sl{width:1%;white-space:nowrap;padding-right:10pt;text-align:left}
+    table.signtbl td.sf{border-bottom:1px solid #000;width:auto}
+    table.signtbl td.sn{border-bottom:1px solid #000;width:1%;white-space:nowrap;padding:0 8pt;text-align:center}
+    table.signtbl td.cap{height:auto;line-height:1;vertical-align:top;padding:0;margin:0;text-align:center;font-size:11pt;white-space:nowrap}
+    table.signtbl tr.caprow td{padding:0;margin:0;line-height:17pt;mso-line-height-rule:exactly;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt}
+    p.cap{margin:0;padding:0;mso-para-margin-top:0pt;mso-para-margin-bottom:0pt;line-height:5pt;mso-line-height-rule:exactly}
+    sup{vertical-align:super;font-size:11pt;line-height:1;margin:0;padding:0}
+    table.signtbl td.sl2{width:1%;height:auto;line-height:1;border:0}
+  `;
+
+function docShell(title, body){
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>${esc(title)}</title>
+  <style>${DOC_STYLES}</style></head><body>${body}</body></html>`;
+}
+function actDocHTML(st){
+  return docShell('Акт ' + ((st && st.actNo) || ''), buildActHTML(true, st));
+}
+function downloadBlob(name, blob){
+  if(isNativeApp()){
+    nativeSaveFile(blob, name)
+      .then(() => flash('Файл сохранён: ' + name))
+      .catch(() => flash('Не удалось сохранить файл'));
+    return;
+  }
+  try{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  }catch(e){ flash('Не удалось скачать файл'); }
+}
+function exportWord(){
+  const name = actFileBase(S) + '.doc';
+  downloadBlob(name, new Blob(['\ufeff', actDocHTML(S)], {type:'application/msword'}));
+  flash('Файл Word скачан');
+}
+
+/* ======== ПАКЕТ АКТОВ ======== */
+const PACK_KEY = 'liftAct_pack_v1';
+const MAIL_TO = '7041090@mail.ru';
+
+/* ---- мост в Android-приложение (нативная оболочка) ---- */
+function androidBridge(){
+  try{
+    if(typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge
+       && typeof window.AndroidBridge.shareArchive === 'function') return window.AndroidBridge;
+  }catch(e){}
+  return null;
+}
+function isNativeApp(){ return !!androidBridge(); }
+function blobToBase64(blob){
+  return new Promise((resolve, reject) => {
+    try{
+      const rd = new FileReader();
+      rd.onload = () => {
+        const s = String(rd.result || '');
+        const i = s.indexOf(',');
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      rd.onerror = () => reject(new Error('не удалось прочитать файл'));
+      rd.readAsDataURL(blob);
+    }catch(e){ reject(e); }
+  });
+}
+function nativeShareZip(blob, name, subject){
+  const br = androidBridge();
+  if(!br) return Promise.reject(new Error('нет связи с приложением'));
+  return blobToBase64(blob).then(b64 => { br.shareArchive(b64, name, subject, MAIL_TO); });
+}
+function nativeSaveFile(blob, name){
+  const br = androidBridge();
+  if(!br) return Promise.reject(new Error('нет связи с приложением'));
+  return blobToBase64(blob).then(b64 => { br.saveFile(b64, name); });
+}
+
+
+function zero2(n){ return String(n).padStart(2,'0'); }
+function todayRu(){
+  const d = new Date();
+  return zero2(d.getDate()) + '.' + zero2(d.getMonth()+1) + '.' + d.getFullYear();
+}
+function actNoOf(st){
+  const d = parseISO(st.actDate) || new Date();
+  return actNoForMonth(d.getMonth() + 1, st.regNo);
+}
+function stateCopy(st){
+  const c = JSON.parse(JSON.stringify(st));
+  c.expert = EXPERT;
+  c.gost = c.gost || DEFAULT_STATE.gost;
+  c.defects = withNormMode(c.defects);
+  c.actNo = actNoOf(c);
+  return c;
+}
+function actFileBase(st){
+  const no = String((st && st.actNo) || actNoOf(st || {}) || 'akt').replace(/[\\/:*?"<>|]+/g, '-').trim();
+  const dt = fmt(st && st.actDate).replace(/\./g, '-');
+  return ('Акт ' + no + (dt ? ' ' + dt : '')).replace(/\s+/g, ' ').trim();
+}
+function loadPack(){
+  try{
+    const raw = localStorage.getItem(PACK_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(x => x && x.pid && x.state).map(x => ({
+      pid: String(x.pid),
+      saved: x.saved || '',
+      state: stateCopy(x.state)
+    }));
+  }catch(e){ return []; }
+}
+let PACK = loadPack();
+function persistPack(){ try{ localStorage.setItem(PACK_KEY, JSON.stringify(PACK)); }catch(e){} }
+
+function packAdd(){
+  S.actNo = actNoOf(S);
+  if(!S.pid) S.pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const item = {pid: S.pid, saved: new Date().toISOString(), state: stateCopy(S)};
+  const idx = PACK.findIndex(x => x.pid === S.pid);
+  if(idx >= 0) PACK[idx] = item; else PACK.push(item);
+  persistPack(); persist();
+  return idx >= 0 ? 'обновлён' : 'добавлен';
+}
+
+function packAddAndNew(){
+  if(!S.defects.length){ flash('Сначала добавьте замечания в акт'); return; }
+  packAdd();
+  const doneNo = S.actNo;
+  S.pid = '';
+  S.actNo = '';
+  S.actDate = todayISO();
+  S.defects = [];
+  persist();
+  bindHeaderValuesOnly();
+  renderDefects();
+  refreshPreview();
+  updateSub();
+  switchTab('data');
+  window.scrollTo({top:0, behavior:'smooth'});
+  flash('Акт № ' + doneNo + ' в пакете (' + PACK.length + '). Форма очищена');
+}
+
+function packOpen(pid){
+  const it = PACK.find(x => x.pid === pid);
+  if(!it) return;
+  S = stateCopy(it.state);
+  S.pid = it.pid;
+  persist();
+  bindHeaderValuesOnly();
+  renderDefects();
+  refreshPreview();
+  updateSub();
+  switchTab('data');
+  window.scrollTo({top:0, behavior:'smooth'});
+  flash('Открыт акт № ' + S.actNo);
+}
+function packRemove(pid){
+  PACK = PACK.filter(x => x.pid !== pid);
+  if(S.pid === pid) S.pid = '';
+  persistPack(); persist(); renderPack(); updateSub();
+  flash('Акт удалён из пакета');
+}
+function packClear(){
+  if(!PACK.length){ flash('Пакет уже пуст'); return; }
+  if(!confirm('Удалить все акты из пакета? Останутся только те, что не в пакете.')) return;
+  PACK = [];
+  S.pid = '';
+  persistPack(); persist(); renderPack(); updateSub();
+  flash('Пакет очищен');
+}
+
+function renderPack(){
+  const box = document.getElementById('packList');
+  const badge = document.getElementById('packCount');
+  if(badge) badge.textContent = String(PACK.length);
+  if(!box) return;
+  if(!PACK.length){
+    box.innerHTML = '<div class="muted" style="padding:2px 0 6px">Пакет пуст. Заполните акт и нажмите «В пакет» внизу экрана.</div>';
+    return;
+  }
+  box.innerHTML = PACK.map((p, i) => {
+    const st = (S.pid && p.pid === S.pid) ? stateCopy(S) : p.state;
+    const d = st.defects || [];
+    const n1 = d.filter(x => x.table === 1).length;
+    const n2 = d.filter(x => x.table === 2).length;
+    return `<div class="packitem">
+      <div class="hd" style="display:flex;justify-content:space-between;gap:8px">
+        <span class="num">${i+1}. Акт № ${esc(st.actNo || actNoOf(st))}</span>
+        <span class="muted">${esc(fmt(st.actDate) || '—')}</span>
+      </div>
+      <div class="muted">зав. № ${esc(st.regNo || '—')} · ${esc(st.owner || 'владелец не указан')}</div>
+      <div class="muted">${esc(st.gost || '')} · табл. 1: ${n1}, табл. 2: ${n2}</div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn-ghost" style="padding:9px 12px;font-size:13px" onclick="packOpen('${esc(p.pid)}')">Открыть</button>
+        <button class="btn-danger" style="padding:9px 12px;font-size:13px" onclick="packRemove('${esc(p.pid)}')">Удалить</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* акты к выгрузке: пакет + текущий из формы, если он ещё не в пакете */
+function packItemsForExport(){
+  const cur = S.pid ? PACK.find(x => x.pid === S.pid) : null;
+  const list = PACK.map(p => ({
+    pid: p.pid,
+    state: (cur && p.pid === S.pid) ? stateCopy(S) : stateCopy(p.state)
+  }));
+  if(!cur && S.defects.length) list.push({pid: 'current', state: stateCopy(S)});
+  return list;
+}
+
+function exportPackWord(){
+  const list = packItemsForExport();
+  if(!list.length){ flash('Пакет пуст'); return; }
+  const parts = list.map((it, i) => (i
+    ? '<br clear="all" style="mso-special-character:line-break;page-break-before:always">'
+    : '') + buildActHTML(true, it.state));
+  const name = 'Акты ' + list.length + ' от ' + todayRu().replace(/\./g, '-') + '.doc';
+  downloadBlob(name, new Blob(['\ufeff', docShell('Акты освидетельствования лифтов', parts.join(''))], {type:'application/msword'}));
+  flash('Пакет из ' + list.length + ' актов скачан (один файл Word)');
+}
+
+/* ---- ZIP без сжатия ---- */
+const CRC_TABLE = (function(){
+  const t = new Uint32Array(256);
+  for(let n = 0; n < 256; n++){
+    let c = n;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function dosDateTime(d){
+  return {
+    time: ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31),
+    date: (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31)
+  };
+}
+function makeZip(files){
+  const enc = new TextEncoder();
+  const dt = dosDateTime(new Date());
+  const parts = [], central = [];
+  let offset = 0;
+  files.forEach(f => {
+    const nameBytes = enc.encode(f.name);
+    const data = enc.encode('\ufeff' + f.content);
+    const crc = crc32(data);
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, dt.time, true);
+    lv.setUint16(12, dt.date, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    parts.push(lh, data);
+
+    const cd = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dt.time, true);
+    cv.setUint16(14, dt.date, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cd.set(nameBytes, 46);
+    central.push(cd);
+
+    offset += lh.length + data.length;
+  });
+  const centralSize = central.reduce((a, c) => a + c.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+
+  const all = parts.concat(central, [eocd]);
+  const total = all.reduce((a, c) => a + c.length, 0);
+  const out = new Uint8Array(total);
+  let p = 0;
+  all.forEach(c => { out.set(c, p); p += c.length; });
+  return out;
+}
+
+function packFiles(){
+  return packItemsForExport().map(it => ({
+    name: actFileBase(it.state) + '.doc',
+    content: actDocHTML(it.state)
+  }));
+}
+function exportPackZip(){
+  const files = packFiles();
+  if(!files.length){ flash('Пакет пуст'); return; }
+  const zip = makeZip(files);
+  downloadBlob(packZipName(), new Blob([zip], {type:'application/zip'}));
+  flash('Архив из ' + files.length + ' актов скачан');
+}
+function packZipName(){
+  return 'Акты ' + todayRu().replace(/\./g, '-') + '.zip';
+}
+
+/* ---- отправка на почту с телефона ---- */
+function packZipBuild(){
+  const files = packFiles();
+  if(!files.length) return null;
+  const zip = makeZip(files);
+  const name = packZipName();
+  const blob = new Blob([zip], {type:'application/zip'});
+  let file = null;
+  try{ file = new File([blob], name, {type:'application/zip', lastModified: Date.now()}); }catch(e){ file = null; }
+  return {count: files.length, blob: blob, name: name, file: file};
+}
+function shareFilesReady(file){
+  if(!file) return false;
+  if(!navigator.share || !navigator.canShare) return false;
+  try{ return !!navigator.canShare({files: [file]}); }catch(e){ return false; }
+}
+function sendPackMail(){
+  const pack = packZipBuild();
+  if(!pack){ flash('Пакет пуст'); return; }
+  const subject = 'Акты освидетельствования лифтов (' + pack.count + ')';
+  if(isNativeApp()){
+    nativeShareZip(pack.blob, pack.name, subject)
+      .then(() => flash('Архив передан в «Поделиться»'))
+      .catch(err => showSendHelp(pack, subject, 'приложение не смогло открыть «Поделиться» (' + ((err && err.message) || 'ошибка') + ')'));
+    return;
+  }
+  if(shareFilesReady(pack.file)){
+    let task = null;
+    try{
+      task = navigator.share({files: [pack.file], title: subject, text: subject + '. Получатель: ' + MAIL_TO});
+    }catch(e){
+      showSendHelp(pack, subject, 'вызов не удался (' + ((e && e.name) || 'ошибка') + ')');
+      return;
+    }
+    if(task && task.then){
+      task.then(() => { flash('Архив передан в «Поделиться»'); })
+          .catch(err => {
+            const n = (err && err.name) || 'ошибка';
+            if(n === 'AbortError') return;
+            showSendHelp(pack, subject, 'система отклонила «Поделиться» (' + n + ')');
+          });
+    }
+    return;
+  }
+  showSendHelp(pack, subject, pack.file
+    ? 'этот браузер не умеет отдавать файлы через «Поделиться»'
+    : 'браузер не дал подготовить файл для отправки');
+}
+function mailBody(pack){
+  return 'Акты освидетельствования лифтов — архив ' + pack.name
+    + ' (' + pack.count + ' шт.). Прикрепите файл к письму: он в папке «Загрузки».';
+}
+function showSendHelp(pack, subject, reason){
+  const old = document.getElementById('sendHelp');
+  if(old) old.remove();
+  const diag = [];
+  diag.push('Поделиться: ' + (navigator.share ? 'есть' : 'нет'));
+  if(navigator.canShare){
+    try{ diag.push('файлы: ' + (pack.file && navigator.canShare({files:[pack.file]}) ? 'да' : 'нет')); }
+    catch(e){ diag.push('файлы: ошибка'); }
+  } else {
+    diag.push('файлы: нет API');
+  }
+  diag.push('адрес: ' + location.protocol.replace(':',''));
+  diag.push('защищённый режим: ' + (window.isSecureContext ? 'да' : 'нет'));
+
+  const wrap = document.createElement('div');
+  wrap.id = 'sendHelp';
+  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(10,18,26,.55);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:10px;overflow:auto';
+  wrap.innerHTML = ''
+    + '<div style="background:#fff;border-radius:16px;padding:16px;width:100%;max-width:520px;box-shadow:0 -6px 30px rgba(0,0,0,.3)">'
+    + '<div style="font-size:17px;font-weight:700;color:#123a63;margin-bottom:6px">Отправим вручную</div>'
+    + '<div style="font-size:14px;line-height:1.45;color:#33475b">Архив готов: <b>' + pack.name + '</b> — ' + pack.count + ' акт. Системное окно «Поделиться» не открылось: ' + reason + '.</div>'
+    + '<div style="font-size:14px;line-height:1.5;color:#33475b;margin-top:10px">'
+    + '1. «Скачать архив» — файл попадёт в «Загрузки».<br>'
+    + '2. «Открыть письмо» — почта откроется на ' + MAIL_TO + ' с готовой темой и текстом.<br>'
+    + '3. Прикрепите скачанный архив к письму и отправьте.</div>'
+    + '<div style="font-size:12px;color:#7a8a99;margin-top:10px">Если файл открыт внутри мессенджера или просмотрщика файлов, «Поделиться» обычно недоступно. Откройте этот файл в Chrome (Android) или Safari (iPhone) — тогда архив уйдёт сразу в почтовое приложение.</div>'
+    + '<div style="font-size:11px;color:#9aa8b5;margin-top:8px">Диагностика: ' + diag.join(' · ') + '</div>'
+    + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">'
+    + '<button id="sendHelpDl" class="btn-primary" style="width:100%">Скачать архив</button>'
+    + '<button id="sendHelpMail" class="btn-primary" style="width:100%">Открыть письмо на ' + MAIL_TO + '</button>'
+    + '<button id="sendHelpShare" class="btn-ghost" style="width:100%">Ещё раз через «Поделиться»</button>'
+    + '<button id="sendHelpClose" class="btn-ghost" style="width:100%">Закрыть</button>'
+    + '</div></div>';
+  document.body.appendChild(wrap);
+
+  const close = () => { const w = document.getElementById('sendHelp'); if(w) w.remove(); };
+  document.getElementById('sendHelpClose').onclick = close;
+  document.getElementById('sendHelpDl').onclick = () => {
+    downloadBlob(pack.name, pack.blob);
+    flash('Архив скачан в «Загрузки»');
+  };
+  document.getElementById('sendHelpMail').onclick = () => {
+    location.href = 'mailto:' + MAIL_TO
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(mailBody(pack));
+  };
+  document.getElementById('sendHelpShare').onclick = () => {
+    if(!shareFilesReady(pack.file)){ flash('Здесь «Поделиться» файлами недоступно'); return; }
+    let t = null;
+    try{ t = navigator.share({files: [pack.file], title: subject, text: subject + '. Получатель: ' + MAIL_TO}); }
+    catch(e){ flash('Не открылось: ' + ((e && e.name) || 'ошибка')); return; }
+    if(t && t.then){ t.then(() => close()).catch(err => { if(!(err && err.name === 'AbortError')) flash('Не открылось: ' + ((err && err.name) || 'ошибка')); }); }
+  };
+}
+
+/* ---------- старт ---------- */
+function bindHeaderValuesOnly(){
+  FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'radio') el.checked = (S[id] === el.value);
+    else el.value = S[id] || '';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  bindHeader();
+  renderDefects();
+  refreshPreview();
+});
+if(document.readyState !== 'loading'){
+  bindHeader(); renderDefects(); refreshPreview();
+}
+
+</script>
+</body>
+</html>
