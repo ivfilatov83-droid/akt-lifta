@@ -125,7 +125,7 @@ footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowra
 
   <section class="editor" id="tab-data">
     <div class="card">
-      <h2>Шапка акта <span class="badge b-y">жёлтое — меняется</span></h2>
+      <h2>Шапка акта</h2>
       <div class="row">
         <div>
           <label>Стандарт (ГОСТ)</label>
@@ -145,8 +145,6 @@ footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowra
 
       <label>№ акта</label>
       <input id="actNo" readonly style="background:#eef1f4;color:#333">
-      <div class="hint">№ акта собирается автоматически: две цифры месяца даты акта — «-П-» — заводской номер лифта. Сроки в таблице 2: дата акта + 1 месяц.</div>
-      <div class="hint">Специалист — Филатов И.В., подставляется в акт автоматически.</div>
 
       <label>Специализированная организация, предъявившая лифт</label>
       <input id="contractor" placeholder='ООО НПО "Эквивалент"'>
@@ -201,11 +199,7 @@ footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowra
     </div>
 
     <div class="card">
-      <h2>Замечания <span class="badge b-g">зелёное — замечание</span></h2>
-      <div class="hint" style="margin-top:0;margin-bottom:10px">
-        Для каждого замечания выберите таблицу: <b>1</b> — нарушения, при которых лифт приостанавливают;
-        <b>2</b> — дефекты со сроком устранения. Срок подставляется сам — <span class="badge b-r">дата акта + 1 месяц</span>.
-      </div>
+      <h2>Замечания</h2>
       <div id="defectList"></div>
       <button class="btn-primary" style="width:100%" onclick="addDefect()">+ Добавить замечание</button>
     </div>
@@ -218,14 +212,9 @@ footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowra
       </div>
       <div id="packList" style="margin-top:10px"></div>
       <div class="actions" style="margin-top:10px">
-        <button class="btn-primary" onclick="sendPackMail()">Отправить на 7041090@mail.ru</button>
-      </div>
-      <div class="actions" style="margin-top:8px">
-        <button class="btn-ghost" onclick="exportPackWord()">Пакет в один Word</button>
-        <button class="btn-ghost" onclick="exportPackZip()">Архив ZIP</button>
+        <button class="btn-primary" onclick="sendPackMail()">Поделиться</button>
       </div>
       <button class="btn-danger" style="width:100%;margin-top:8px" onclick="packClear()">Очистить пакет</button>
-      <div class="hint">Архив уходит с телефона через «Поделиться»: там выбираете почтовое приложение и отправляете на 7041090@mail.ru. Если окно «Поделиться» не открылось, приложение покажет, как отправить вручную — скачать архив и открыть письмо. Данные хранятся только в этом телефоне.</div>
     </div>
 
     <div class="card">
@@ -243,8 +232,6 @@ footer.bottom button{flex:1; font-size:13px; padding:12px 6px; white-space:nowra
   </section>
 </main>
 <footer class="bottom">
-  <button class="btn-ghost" onclick="exportWord()">Word</button>
-  <button class="btn-ghost" onclick="saveNow(true)">Сохранить</button>
   <button class="btn-primary" onclick="packAddAndNew()">В пакет</button>
 </footer>
 <script>
@@ -528,19 +515,10 @@ function renderDefects(){
         <label><input type="radio" name="nm${d.id}" value="gost" ${normModeOf(d)==='gost'?'checked':''}><span class="norm-auto">${esc(gostNow())}</span></label>
         <label><input type="radio" name="nm${d.id}" value="rtm" ${normModeOf(d)==='rtm'?'checked':''}><span>Руководство по эксплуатации</span></label>
       </div>
-      <div class="muted" style="font-size:12px;margin:2px 0 10px">выбранный ГОСТ берётся из шапки акта</div>`
+`
         : `<label>Пункт и подпункт (${esc(defectApp(gostNow()).doc)})</label>
       <select data-f="clause">${clauseOptionsHtml(d)}</select>
-      <div class="muted" style="font-size:12px;margin:2px 0 10px">список берётся из ${esc(defectApp(gostNow()).doc)} выбранного ГОСТ; ссылка печатается в третьей колонке таблицы 1</div>`}
-      <div class="dl" style="${d.table==2?'':'display:none'}">
-        <label>Рекомендуемый срок устранения</label>
-        <div class="deadline" style="font-weight:700;color:#a52222">${fmt(deadlineOf(d)) || '—'}</div>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:400;color:var(--text)">
-          <input type="checkbox" data-f="auto" ${d.auto?'checked':''} style="width:20px;height:20px;flex:0 0 auto">
-          <span>срок = дата акта + 1 месяц</span>
-        </label>
-        <input type="date" data-f="deadline" value="${d.deadline||''}" style="${d.auto?'display:none':''}" onfocus="this.style.display=''">
-      </div>
+`}
     </div>`).join('');
 
   box.querySelectorAll('.defect').forEach(card => {
@@ -933,7 +911,6 @@ function nativeSaveFile(blob, name){
   return blobToBase64(blob).then(b64 => { br.saveFile(b64, name); });
 }
 
-
 function zero2(n){ return String(n).padStart(2,'0'); }
 function todayRu(){
   const d = new Date();
@@ -1206,8 +1183,8 @@ function sendPackMail(){
   const subject = 'Акты освидетельствования лифтов (' + pack.count + ')';
   if(isNativeApp()){
     nativeShareZip(pack.blob, pack.name, subject)
-      .then(() => flash('Архив передан в «Поделиться»'))
-      .catch(err => showSendHelp(pack, subject, 'приложение не смогло открыть «Поделиться» (' + ((err && err.message) || 'ошибка') + ')'));
+      .then(() => { flash('Архив передан в «Поделиться»'); })
+      .catch(() => showSendHelp(pack, subject, 'приложение не передало файл в «Поделиться»'));
     return;
   }
   if(shareFilesReady(pack.file)){

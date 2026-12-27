@@ -5,8 +5,8 @@
 
 - архив актов уходит в **системное «Поделиться»** (Gmail, Яндекс.Почта, Mail.ru, Telegram) —
   без проблемы `file://`, из-за которой в браузере скачивался ZIP вместо письма;
-- кнопки «Скачать Word» и «Архив ZIP» сохраняют файл в **«Загрузки»** и показывают подтверждение;
-- оформление и форма — те же, пакет актов хранится в памяти приложения;
+- файлы сохраняются в **«Загрузки»** с подтверждением, если системное «Поделиться» недоступно;
+- оформление и форма — те же, что в HTML-версии; пакет актов хранится в памяти приложения;
 - работает без интернета, иконка в меню, запуск на весь экран.
 
 ## Что нужно, чтобы получить APK
@@ -49,7 +49,10 @@ app/src/main/AndroidManifest.xml
 app/src/main/java/ru/inzhtehllift/akt/MainActivity.java
 app/src/main/assets/akt-lifta-app.html   сам акт (версия с мостом AndroidBridge)
 app/src/main/res/xml/file_paths.xml
-app/src/main/res/drawable/ic_launcher.xml
+app/src/main/res/drawable/ic_launcher_background.xml  фон иконки
+app/src/main/res/drawable/ic_launcher_foreground.xml  рисунок иконки (лист акта + стрелки лифта)
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml      адаптивная иконка (Android 8+)
+app/src/main/res/mipmap-*/ic_launcher.png              иконка для старых версий (48/72/96/144/192 px)
 ```
 
 ## Как связаны приложение и акт

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- лист акта с загнутым углом -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,27 L63,27 L75,39 L75,76 A5,5 0 0 1 70,81 L38,81 A5,5 0 0 1 33,76 L33,32 A5,5 0 0 1 38,27 Z" />
+    <path
+        android:fillColor="#C9D8E6"
+        android:pathData="M63,27 L75,39 L63,39 Z" />
+
+    <!-- строки текста -->
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:pathData="M41,45 L67,45" />
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:pathData="M41,54 L61,54" />
+
+    <!-- лифт: стрелка вверх -->
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M47,75 L47,63" />
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M42.5,67.5 L47,63 L51.5,67.5" />
+
+    <!-- лифт: стрелка вниз -->
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M61,63 L61,75" />
+    <path
+        android:strokeColor="#0F4C81"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M56.5,70.5 L61,75 L65.5,70.5" />
+</vector>
